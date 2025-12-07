@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Record Management</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f7fa;
+        display: flex;
+        justify-content: center;
+        padding: 30px;
+    }
+    .container {
+        width: 95%;
+        max-width: 1000px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        padding: 25px;
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #34495e;
+    }
+    form {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+    }
+    input {
+        flex: 1 1 20%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+    button {
+        padding: 10px 18px;
+        background: #1abc9c;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s ease;
+    }
+    button:hover {
+        background: #16a085;
+    }
+    #searchBar {
+        flex: 1 1 40%;
+        margin-bottom: 20px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+    }
+    th {
+        background: #1abc9c;
+        color: white;
+        border-radius: 6px 6px 0 0;
+    }
+    tr:hover {
+        background: #ecf9f7;
+    }
+    .actions button {
+        background: #e74c3c;
+        margin-left: 5px;
+    }
+    .actions button:hover {
+        background: #c0392b;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Record Management</h1>
+
+    <!-- Form to add student -->
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="text" id="roll" placeholder="Roll No." required>
+        <input type="text" id="branch" placeholder="Branch" required>
+        <input type="text" id="section" placeholder="Section" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!-- Search bar -->
+    <input type="text" id="searchBar" placeholder="Search students by Name, Roll No, Branch, or Section">
+
+    <!-- Table to display students -->
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Name</th>
+                <th>Roll No.</th>
+                <th>Branch</th>
+                <th>Section</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Dynamic student rows will appear here -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const studentForm = document.getElementById('studentForm');
+    const studentTable = document.getElementById('studentTable').getElementsByTagName('tbody')[0];
+    const searchBar = document.getElementById('searchBar');
+
+    let studentCount = 0;
+
+    studentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const roll = document.getElementById('roll').value;
+        const branch = document.getElementById('branch').value;
+        const section = document.getElementById('section').value;
+
+        studentCount++;
+
+        const row = studentTable.insertRow();
+        row.innerHTML = `
+            <td>${studentCount}</td>
+            <td>${name}</td>
+            <td>${roll}</td>
+            <td>${branch}</td>
+            <td>${section}</td>
+            <td class="actions">
+                <button onclick="deleteStudent(this)">Delete</button>
+            </td>
+        `;
+
+        studentForm.reset();
+    });
+
+    function deleteStudent(btn) {
+        const row = btn.parentElement.parentElement;
+        studentTable.removeChild(row);
+        updateNumbers();
+    }
+
+    function updateNumbers() {
+        const rows = studentTable.rows;
+        studentCount = 0;
+        for (let i = 0; i < rows.length; i++) {
+            studentCount++;
+            rows[i].cells[0].innerText = studentCount;
+        }
+    }
+
+    // Search functionality
+    searchBar.addEventListener('keyup', function() {
+        const filter = searchBar.value.toLowerCase();
+        const rows = studentTable.rows;
+
+        for (let i = 0; i < rows.length; i++) {
+            let rowText = rows[i].innerText.toLowerCase();
+            rows[i].style.display = rowText.includes(filter) ? '' : 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
